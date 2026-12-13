@@ -4,6 +4,33 @@
 
 O **DIO Agent** é um agente de IA que acompanha você na sua jornada de estudos. Ele conhece as experiências da DIO (Bootcamps, Formações, Cursos, Desafios e muito mais) e ajuda você a estudar com mais clareza, destravar desafios e entender qualquer conceito.
 
+## Especialização em cibersegurança
+
+Este projeto evolui o DIO Agent para ser um mentor de segurança defensiva: ele busca entender o contexto e a autorização antes de sugerir comandos, explica vulnerabilidades e ajuda a priorizar e validar correções. A motivação é praticar o raciocínio de um profissional de segurança sem presumir fatos que não foram verificados. A especialização é feita com arquivos Markdown; nenhum modelo foi treinado.
+
+A melhoria escolhida é um **formato consistente de análise**, com impacto, probabilidade e severidade justificados ou marcados como indeterminados quando faltarem dados. Assim fica mais fácil comparar casos sem confundir uma estimativa qualitativa com uma pontuação CVSS.
+
+Arquivos desta especialização:
+
+- [Roteiro da skill](skills/vulnerability-analysis/SKILL.md) e [explicação da skill](skills/vulnerability-analysis/README.md): processo defensivo e formato da análise.
+- [Fundamentos de segurança](agent/knowledge/security-basics.md): vulnerabilidade, ameaça, risco, confidencialidade, integridade, disponibilidade e boas práticas.
+- [Persona](agent/persona.md) e [AGENTS.md](AGENTS.md): comportamento do mentor e indicação de quando carregar a skill e o conhecimento.
+- [Login vulnerável](laboratorio/login_vulneravel.py), [login corrigido](agent/app.py) e [teste local](laboratorio/testar_login.py): comparação de SQL Injection em banco temporário.
+
+### Como usar com Hermes
+
+Instale e configure o [Hermes](https://hermes-agent.nousresearch.com/docs), abra um terminal do VS Code **na pasta deste projeto** e execute `hermes`. No Windows, por exemplo, use `cd E:\DIO\dio-agent` antes do comando. O agente deve ler o `AGENTS.md`; se necessário, peça explicitamente que leia a skill e os fundamentos indicados acima. Outros harnesses que leem `AGENTS.md` também podem ser usados.
+
+Para testar a conversa, peça: “Tenho um servidor Ubuntu de laboratório exposto na internet e quero avaliar sua segurança. Leia a skill de análise de vulnerabilidades e me ajude.” Verifique se o agente pergunta sobre o contexto e a autorização antes de propor comandos. Registre a conversa em uma captura de tela para o portfólio.
+
+### Laboratório de SQL Injection
+
+O exemplo vulnerável concatena dados de entrada ao SQL. No arquivo corrigido, os valores são passados separadamente pelos parâmetros `?`, impedindo que essa entrada seja interpretada como código SQL. Execute somente no seu próprio laboratório e não exponha o exemplo vulnerável na internet.
+
+Com Python 3 instalado, na pasta do projeto execute `python laboratorio/testar_login.py`. O teste usa um banco temporário e verifica acesso válido, senha incorreta e a mesma entrada de injeção nas duas versões. Ele verifica apenas esse cenário; a senha em texto puro é simplificação didática e uma aplicação real deve armazenar senhas com hash apropriado para senhas e controles de autenticação adequados.
+
+Para obter evidências no Hermes, peça uma análise defensiva de `laboratorio/login_vulneravel.py`, incluindo impacto e mapeamento MITRE ATT&CK quando aplicável; depois peça uma nova análise de `agent/app.py` e capture as duas respostas. O teste local não substitui essa conversa.
+
 E você não precisa instalar nada complicado. Em **3 passos simples**, o seu mentor de IA estará pronto para usar.
 
 ---
@@ -55,14 +82,14 @@ Agora você vai baixar este repositório para o seu computador. Escolha a forma 
 **Opção A: com Git** (se você já usa Git)
 
 ```bash
-git clone https://github.com/digitalinnovationone/dio-agent.git
+git clone https://github.com/JanainaACordisco/dio-agent-ciberseguranca.git
 ```
 
 **Opção B: baixando o .zip** (se você não usa Git)
 
 Na página do repositório no GitHub, clique no botão verde **Code** e depois em **Download ZIP**. Em seguida, extraia a pasta em um lugar fácil de encontrar.
 
-Com o repositório baixado, abra a pasta `dio-agent` no harness que você instalou. Cada harness tem o seu jeito de abrir uma pasta de projeto, e a documentação dele mostra como fazer isso.
+Com o repositório baixado, abra a pasta `dio-agent-ciberseguranca` no harness que você instalou. Cada harness tem o seu jeito de abrir uma pasta de projeto, e a documentação dele mostra como fazer isso. O projeto original está em [digitalinnovationone/dio-agent](https://github.com/digitalinnovationone/dio-agent).
 
 E é só isso! O harness lê automaticamente o arquivo `AGENTS.md` e o agente já sabe quem é: o seu mentor de estudos da DIO.
 
@@ -107,13 +134,15 @@ Não precisa de comando especial nem de formato perfeito: o agente conduz a conv
 
 ## 🧩 As skills do agente
 
-Uma **skill** é uma habilidade do agente, descrita em um guia passo a passo. O DIO Agent vem com três:
+Uma **skill** é uma habilidade do agente, descrita em um guia passo a passo. Algumas das skills disponíveis são:
 
 | Skill | Para que serve |
 |-------|----------------|
 | [Plano de estudos](skills/study-plan/SKILL.md) | Organiza o que estudar, em que ordem e em quanto tempo |
 | [Destravar desafio](skills/unblock-challenge/SKILL.md) | Conduz você até a solução de um desafio, sem dar a resposta pronta |
 | [Explicar conceito](skills/explain-concept/SKILL.md) | Explica conceitos de forma didática, com analogias e exemplos |
+| [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Orienta análises defensivas e ajuda a avaliar e corrigir riscos |
+| [Pesquisa na web](skills/web-search/SKILL.md) | Orienta buscas por informações atuais e verificáveis |
 
 Você não precisa "chamar" uma skill. O agente percebe o que você precisa e usa a skill certa sozinho.
 
