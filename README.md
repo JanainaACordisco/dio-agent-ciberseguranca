@@ -31,6 +31,8 @@ Com Python 3 instalado, na pasta do projeto execute `python laboratorio/testar_l
 
 Para obter evidências no Hermes, peça uma análise defensiva de `laboratorio/login_vulneravel.py`, incluindo impacto e mapeamento MITRE ATT&CK quando aplicável; depois peça uma nova análise de `agent/app.py` e capture as duas respostas. O teste local não substitui essa conversa.
 
+Os resultados das conversas realizadas e do teste local estão registrados em [evidências do laboratório](laboratorio/evidencias.md).
+
 E você não precisa instalar nada complicado. Em **3 passos simples**, o seu mentor de IA estará pronto para usar.
 
 ---
