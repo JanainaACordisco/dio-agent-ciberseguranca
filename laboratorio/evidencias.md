@@ -24,6 +24,20 @@ O Hermes leu o AGENTS.md, a persona, os fundamentos de segurança e a skill. Nã
 
 O Hermes classificou a severidade como alta e preliminar, condicionada à exposição, e observou que a parametrização não resolve outras questões, como o armazenamento de senhas em texto puro. Ele não atribuiu uma técnica MITRE ATT&CK porque o trecho não demonstrava exposição pública. O Hermes não conseguiu executar o teste por não encontrar Python no caminho do terminal.
 
+## Análise inicial e proposta de correção no Hermes
+
+Em uma conversa adicional, o Hermes analisou `laboratorio/login_vulneravel.py` em laboratório local autorizado, explicou que a concatenação permite alterar a lógica da consulta e apresentou na resposta uma reescrita usando `?` e parâmetros SQLite. Classificou a severidade como alta e preliminar em um cenário hipotético de exposição, com probabilidade indeterminada para o código isolado.
+
+Sobre o MITRE ATT&CK, apontou [T1190 — Exploit Public-Facing Application](https://attack.mitre.org/techniques/T1190/) como possível enquadramento **se** uma aplicação exposta à internet for explorada para acesso inicial. Essa é uma hipótese ilustrativa: o laboratório não está exposto e a presença da falha não prova uma exploração nem a ocorrência da técnica. A reescrita foi apresentada na conversa; o arquivo `agent/app.py` já estava corrigido antes dela.
+
+## Nova varredura da versão corrigida
+
+Em uma conversa separada, solicitou-se ao Hermes uma nova revisão de `agent/app.py` e `laboratorio/testar_login.py`, sem executar comandos nem modificar arquivos. Trecho da resposta:
+
+> A revisão estática indica que a SQL Injection foi mitigada em agent/app.py:8-11: a consulta usa parâmetros vinculados pelo SQLite, em vez de concatenar usuário e senha ao SQL.
+
+O agente apontou os limites da revisão e do teste e os riscos remanescentes, incluindo senhas em texto puro. Essa revisão foi estática; a execução do teste descrita abaixo foi independente.
+
 ## Teste local independente
 
 O teste foi executado separadamente usando um interpretador Python 3 disponível no ambiente:

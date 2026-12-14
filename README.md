@@ -19,7 +19,7 @@ Arquivos desta especialização:
 
 ### Como usar com Hermes
 
-Instale e configure o [Hermes](https://hermes-agent.nousresearch.com/docs), abra um terminal do VS Code **na pasta deste projeto** e execute `hermes`. No Windows, por exemplo, use `cd E:\DIO\dio-agent` antes do comando. O agente deve ler o `AGENTS.md`; se necessário, peça explicitamente que leia a skill e os fundamentos indicados acima. Outros harnesses que leem `AGENTS.md` também podem ser usados.
+Instale e configure o [Hermes](https://hermes-agent.nousresearch.com/docs), abra um terminal do VS Code **na pasta deste projeto** e execute `hermes`. Se você acabou de clonar o repositório, entre na pasta com `cd dio-agent-ciberseguranca`. O agente deve ler o `AGENTS.md`; se necessário, peça explicitamente que leia a skill e os fundamentos indicados acima. Outros harnesses que leem `AGENTS.md` também podem ser usados.
 
 Para testar a conversa, peça: “Tenho um servidor Ubuntu de laboratório exposto na internet e quero avaliar sua segurança. Leia a skill de análise de vulnerabilidades e me ajude.” Verifique se o agente pergunta sobre o contexto e a autorização antes de propor comandos. Registre a conversa em uma captura de tela para o portfólio.
 
@@ -153,22 +153,29 @@ Você não precisa "chamar" uma skill. O agente percebe o que você precisa e us
 ## 🗂️ Estrutura do repositório
 
 ```
-dio-agent/
+dio-agent-ciberseguranca/
 ├── README.md                        Este guia
 ├── AGENTS.md                        Definição do agente (lida por qualquer harness)
 ├── CLAUDE.md                        Atalho para o Claude Code
 │
 ├── agent/
 │   ├── persona.md                   A personalidade e o tom do agente
+│   ├── app.py                       Login corrigido com parâmetros
 │   └── knowledge/
 │       ├── dio-platform.md          O que é a DIO
-│       └── learning-experiences.md  Os formatos de aprendizado da DIO
+│       ├── learning-experiences.md  Os formatos de aprendizado da DIO
+│       └── security-basics.md       Fundamentos de segurança
 │
 ├── skills/
 │   ├── README.md                    O que são skills
 │   ├── study-plan/                  Skill: plano de estudos
 │   ├── unblock-challenge/           Skill: destravar desafio
-│   └── explain-concept/             Skill: explicar conceito
+│   ├── explain-concept/             Skill: explicar conceito
+│   ├── web-search/                  Skill: pesquisa na web
+│   ├── portfolio-review/            Skill: revisão de portfólio
+│   └── vulnerability-analysis/     Skill: análise defensiva
+│
+├── laboratorio/                     Código vulnerável, teste e evidências
 │
 └── docs/
     └── glossary.md                  Glossário de termos
